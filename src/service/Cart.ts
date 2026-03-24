@@ -21,8 +21,8 @@ export default class Cart {
     }
 
     removeItemById(id: number): boolean {
-        const initLenght = this.items.length;
+        const i = this.items.length;
         this.items = this.items.filter(item => item.id !== id);
-        return this.items.length !== initLenght
+        return this.items.length !== i
     }
 }
