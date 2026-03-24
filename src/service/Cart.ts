@@ -12,12 +12,7 @@ export default class Cart {
     }
 
     getTotalPriceWithoutDiscount(): number {
-        let total = 0;
-        for (const item of this.items) {
-            total += item.price;
-        }
-
-        return total;
+        return this.items.reduce((total, item) => total + item.price, 0);
     }
 
     getTotalPriceWithDiscount(discountPercent: number): number {
@@ -26,12 +21,8 @@ export default class Cart {
     }
 
     removeItemById(id: number): boolean {
-        const i = this.items.findIndex(item => item.id === id);
-        if (i !== -1) {
-            this.items.splice(i, 1);
-            return true;
-        }
-
-        return false;
+        const initLenght = this.items.length;
+        this.items = this.items.filter(item => item.id !== id);
+        return this.items.length !== initLenght
     }
 }
